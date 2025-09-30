@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Tasks List</title></head>
+<body>
+<h1>Tasks List</h1>
+{% if request.user.is_superadmin %}
+    <a href="{% url 'tasks_web:superadmin_dashboard' %}">Back to Dashboard</a>
+{% else %}
+    <a href="{% url 'tasks_web:admin_dashboard' %}">Back to Dashboard</a>
+{% endif %}
+<table border="1">
+    <tr><th>Title</th><th>Assigned To</th><th>Due Date</th><th>Status</th><th>Actions</th></tr>
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.assigned_to.username }}</td>
+        <td>{{ task.due_date }}</td>
+        <td>{{ task.get_status_display }}</td>
+        <td>
+            <a href="{% url 'tasks_web:task_detail' task.pk %}">View</a> |
+            <a href="{% url 'tasks_web:task_update' task.pk %}">Edit</a> |
+            <a href="{% url 'tasks_web:task_delete' task.pk %}" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Dashboard</title></head>
+<body>
+<h1>Admin Dashboard</h1>
+<a href="{% url 'tasks_web:admin_logout' %}">Logout</a>
+<h2>Tasks</h2>
+<table border="1">
+    <tr><th>Title</th><th>Assigned To</th><th>Status</th></tr>
+    {% for task in tasks %}
+    <tr><td>{{ task.title }}</td><td>{{ task.assigned_to.username }}</td><td>{{ task.get_status_display }}</td></tr>
+    {% endfor %}
+</table>
+<a href="{% url 'tasks_web:task_create' %}">Create Task</a> | <a href="{% url 'tasks_web:tasks_list' %}">Manage Tasks</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>{% if form.instance.pk %}Edit{% else %}Create{% endif %} User</title></head>
+<body>
+<h1>{% if form.instance.pk %}Edit{% else %}Create{% endif %} User</h1>
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'tasks_web:users_list' %}">Back</a>
+</body>
+</html>

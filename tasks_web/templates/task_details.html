@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Task Detail</title></head>
+<body>
+<h1>Task: {{ task.title }}</h1>
+<p>Description: {{ task.description }}</p>
+<p>Assigned To: {{ task.assigned_to.username }}</p>
+<p>Due Date: {{ task.due_date }}</p>
+<p>Status: {{ task.get_status_display }}</p>
+{% if task.status == 'Completed' %}
+    <h2>Completion Report</h2>
+    <p>{{ task.completion_report }}</p>
+    <p>Worked Hours: {{ task.worked_hours }}</p>
+{% endif %}
+<a href="{% url 'tasks_web:tasks_list' %}">Back</a>
+</body>
+</html>

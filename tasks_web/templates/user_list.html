@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Users List</title></head>
+<body>
+<h1>Users List</h1>
+<a href="{% url 'tasks_web:superadmin_dashboard' %}">Back to Dashboard</a> | <a href="{% url 'tasks_web:user_create' %}">Create User</a>
+<table border="1">
+    <tr><th>Username</th><th>Role</th><th>Manager</th><th>Actions</th></tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.get_role_display }}</td>
+        <td>{{ user.manager.username|default:"None" }}</td>
+        <td>
+            <a href="{% url 'tasks_web:user_update' user.pk %}">Edit</a> |
+            <a href="{% url 'tasks_web:user_delete' user.pk %}" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
